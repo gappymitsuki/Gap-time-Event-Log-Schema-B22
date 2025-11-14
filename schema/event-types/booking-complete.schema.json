@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/booking-complete.schema.json",
+  "title": "Booking Complete Event Payload",
+  "description": "Payload for when a booking is successfully completed",
+  "type": "object",
+  "required": [
+    "activity",
+    "bookingFlowId",
+    "bookingId",
+    "status",
+    "startTime"
+  ],
+  "properties": {
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Reference to the booked activity"
+    },
+    "bookingFlowId": {
+      "type": "string",
+      "description": "Unique identifier for the booking flow (matches booking-start event)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "bookingId": {
+      "type": "string",
+      "description": "Gappy or partner booking confirmation ID",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "status": {
+      "type": "string",
+      "description": "Status of the booking",
+      "enum": [
+        "confirmed",
+        "pending"
+      ]
+    },
+    "totalPrice": {
+      "type": "number",
+      "description": "Total price paid",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "description": "ISO 4217 currency code (e.g., 'JPY', 'USD')",
+      "pattern": "^[A-Z]{3}$"
+    },
+    "startTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Confirmed start time for the activity (ISO 8601 with timezone)"
+    },
+    "partySize": {
+      "type": "integer",
+      "description": "Number of people in the booking",
+      "minimum": 1,
+      "maximum": 999
+    }
+  },
+  "additionalProperties": false
+}

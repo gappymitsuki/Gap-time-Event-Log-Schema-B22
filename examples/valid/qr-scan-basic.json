@@ -1,0 +1,43 @@
+{
+  "eventId": "550e8400-e29b-41d4-a716-446655440000",
+  "eventType": "qr_scan",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T14:23:45+09:00",
+  "actor": {
+    "actorId": "sha256_a1b2c3d4e5f6",
+    "actorType": "anonymous",
+    "sessionId": "sess_shibuya_hotel_20250315_142345",
+    "preferredLanguage": "en"
+  },
+  "context": {
+    "partnerId": "hotel_shibuya_001",
+    "integrationId": "hotel_lobby_qr_campaign_v1",
+    "channel": "printed_qr",
+    "deviceCategory": "mobile",
+    "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 16_0 like Mac OS X) AppleWebKit/605.1.15"
+  },
+  "location": {
+    "areaCode": "shibuya",
+    "venueId": "venue_shibuya_hotel_001",
+    "venueName": "Shibuya Grand Hotel",
+    "latitude": 35.6595,
+    "longitude": 139.7004,
+    "floor": "1F"
+  },
+  "attribution": {
+    "source": "onsite_qr",
+    "medium": "flyer",
+    "campaign": "spring_2025_shibuya_activities",
+    "content": "lobby_stand_01"
+  },
+  "payload": {
+    "touchpointId": "qr_shibuya_hotel_lobby_stand_01",
+    "scanSurface": "lobby_stand",
+    "scanResult": "landing_page",
+    "activity": {
+      "activityId": "act_shibuya_teamlab_01",
+      "activitySource": "gappy",
+      "gapTimeSlotMinutes": 90
+    }
+  }
+}

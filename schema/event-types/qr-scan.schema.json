@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/qr-scan.schema.json",
+  "title": "QR Scan Event Payload",
+  "description": "Payload for QR code scan events at physical touchpoints",
+  "type": "object",
+  "required": [
+    "touchpointId",
+    "scanSurface",
+    "scanResult"
+  ],
+  "properties": {
+    "touchpointId": {
+      "type": "string",
+      "description": "Unique identifier for the QR code or physical touchpoint (e.g., 'hotel_lobby_stand_01', 'poster_shibuya_station_b2f')",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Optional reference to a specific activity if QR links directly to one"
+    },
+    "scanSurface": {
+      "type": "string",
+      "description": "Type of physical surface where the QR code was placed",
+      "enum": [
+        "flyer",
+        "poster",
+        "room_tent",
+        "lobby_stand",
+        "info_center_counter",
+        "table_tent",
+        "window_decal",
+        "other"
+      ]
+    },
+    "scanResult": {
+      "type": "string",
+      "description": "What the scan led to",
+      "enum": [
+        "landing_page",
+        "activity_detail",
+        "download_app",
+        "partner_site",
+        "other"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

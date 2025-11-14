@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/activity-save.schema.json",
+  "title": "Activity Save Event Payload",
+  "description": "Payload for when a user saves/favorites an activity",
+  "type": "object",
+  "required": [
+    "activity",
+    "saveListType"
+  ],
+  "properties": {
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Reference to the saved activity"
+    },
+    "saveListType": {
+      "type": "string",
+      "description": "Type of list the activity was saved to",
+      "enum": [
+        "wishlist",
+        "trip_plan",
+        "favorite",
+        "itinerary",
+        "other"
+      ]
+    },
+    "gapTimeSlotMinutes": {
+      "type": "integer",
+      "description": "The time gap (in minutes) the user associated with this save",
+      "minimum": 0,
+      "maximum": 1440
+    },
+    "saveSource": {
+      "type": "string",
+      "description": "Source from which the save action was triggered",
+      "enum": [
+        "search_results",
+        "recommendation",
+        "qr_deep_link",
+        "activity_detail",
+        "featured_carousel",
+        "category_browse",
+        "partner_widget",
+        "other"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

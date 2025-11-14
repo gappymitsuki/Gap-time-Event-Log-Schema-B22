@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/common/location.schema.json",
+  "title": "Location",
+  "description": "Geographic and venue location information",
+  "type": "object",
+  "required": [
+    "areaCode"
+  ],
+  "properties": {
+    "areaCode": {
+      "type": "string",
+      "description": "Area code for the location (e.g., 'shibuya', 'shinjuku', 'osaka_namba', 'kyoto_gion')",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "venueId": {
+      "type": "string",
+      "description": "Gappy or partner-specific ID for the venue (hotel, mall, info center, etc.)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "venueName": {
+      "type": "string",
+      "description": "Human-readable venue name",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "latitude": {
+      "type": ["number", "null"],
+      "description": "Latitude coordinate (WGS84)",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": ["number", "null"],
+      "description": "Longitude coordinate (WGS84)",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "floor": {
+      "type": "string",
+      "description": "Floor level for malls/buildings (e.g., 'B1', '2F', 'G')",
+      "maxLength": 10
+    }
+  },
+  "additionalProperties": false
+}

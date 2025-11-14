@@ -1,0 +1,25 @@
+{
+  "eventId": "dd0e8400-e29b-41d4-a716-446655440008",
+  "eventType": "click",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T14:23:45+09:00",
+  "actor": {
+    "actorId": "sha256_a1b2c3d4e5f6",
+    "actorType": "anonymous",
+    "sessionId": "sess_test_001",
+    "preferredLanguage": "en"
+  },
+  "context": {
+    "partnerId": "hotel_shibuya_001",
+    "integrationId": "hotel_web_widget_01",
+    "channel": "mobile_web",
+    "deviceCategory": "mobile"
+  },
+  "location": {
+    "areaCode": "shibuya"
+  },
+  "payload": {
+    "elementId": "button_book_now",
+    "timestamp": 1710482625000
+  }
+}

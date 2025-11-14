@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-envelope.schema.json",
+  "title": "GapTimeEvent",
+  "description": "Canonical event envelope for all gap-time events across Gappy partners",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "occurredAt",
+    "actor",
+    "context",
+    "location",
+    "payload"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "description": "Unique identifier for this event (UUID recommended)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "eventType": {
+      "type": "string",
+      "description": "Type of event",
+      "enum": [
+        "qr_scan",
+        "activity_view",
+        "activity_save",
+        "booking_start",
+        "booking_complete",
+        "booking_cancel",
+        "session_start",
+        "session_end"
+      ]
+    },
+    "eventVersion": {
+      "type": "string",
+      "description": "Schema version for this event type (semantic versioning recommended, e.g., '1.0.0')",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event occurred (ISO 8601 with timezone offset, e.g., '2025-03-01T10:45:12+09:00')"
+    },
+    "actor": {
+      "$ref": "common/actor.schema.json",
+      "description": "Information about the user/actor who triggered the event"
+    },
+    "context": {
+      "$ref": "common/context.schema.json",
+      "description": "Technical and integration context for the event"
+    },
+    "location": {
+      "$ref": "common/location.schema.json",
+      "description": "Geographic and venue location information"
+    },
+    "attribution": {
+      "$ref": "common/attribution.schema.json",
+      "description": "Campaign and marketing attribution (optional)"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-type-specific payload (validated based on eventType)"
+    },
+    "debug": {
+      "type": "object",
+      "description": "Optional debug information (raw headers, source IP, etc.)",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

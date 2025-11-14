@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/common/context.schema.json",
+  "title": "Context",
+  "description": "Integration and technical context for the event",
+  "type": "object",
+  "required": [
+    "partnerId",
+    "integrationId",
+    "channel",
+    "deviceCategory"
+  ],
+  "properties": {
+    "partnerId": {
+      "type": "string",
+      "description": "Unique identifier for the partner (e.g., 'hotel_shibuya_001', 'dmo_osaka', 'mall_harajuku')",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "integrationId": {
+      "type": "string",
+      "description": "Specific integration instance (e.g., 'hotel_web_widget_01', 'airport_kiosk_02', 'dmo_lp_v1')",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "channel": {
+      "type": "string",
+      "description": "Channel through which the event occurred",
+      "enum": [
+        "web",
+        "mobile_web",
+        "native_app",
+        "kiosk",
+        "tablet",
+        "printed_qr"
+      ]
+    },
+    "deviceCategory": {
+      "type": "string",
+      "description": "Category of device used",
+      "enum": [
+        "desktop",
+        "mobile",
+        "tablet",
+        "kiosk",
+        "other"
+      ]
+    },
+    "userAgent": {
+      "type": "string",
+      "description": "User agent string (recommended for web/mobile_web channels)",
+      "maxLength": 1000
+    },
+    "appVersion": {
+      "type": "string",
+      "description": "Application version for native apps",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-.+)?$"
+    },
+    "widgetType": {
+      "type": "string",
+      "description": "Type of widget or integration component (e.g., 'gappy_partner_widget_v1', 'info_center_tablet')",
+      "maxLength": 100
+    },
+    "experimentVariant": {
+      "type": "string",
+      "description": "A/B testing bucket or experiment variant identifier",
+      "maxLength": 100
+    }
+  },
+  "additionalProperties": false
+}

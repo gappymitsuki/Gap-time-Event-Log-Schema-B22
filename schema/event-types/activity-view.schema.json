@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/activity-view.schema.json",
+  "title": "Activity View Event Payload",
+  "description": "Payload for when a user views an activity detail or card",
+  "type": "object",
+  "required": [
+    "activity",
+    "viewSource"
+  ],
+  "properties": {
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Reference to the viewed activity"
+    },
+    "viewPosition": {
+      "type": "integer",
+      "description": "Position in list/grid (1-indexed, where 1 is the top/first position)",
+      "minimum": 1
+    },
+    "viewSource": {
+      "type": "string",
+      "description": "Source that led to this view",
+      "enum": [
+        "search_results",
+        "recommendation",
+        "qr_deep_link",
+        "saved_list",
+        "featured_carousel",
+        "category_browse",
+        "partner_widget",
+        "other"
+      ]
+    },
+    "timeOnViewMs": {
+      "type": "integer",
+      "description": "Time spent viewing in milliseconds (if measured client-side)",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

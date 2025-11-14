@@ -1,0 +1,41 @@
+{
+  "eventId": "770e8400-e29b-41d4-a716-446655440002",
+  "eventType": "activity_save",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T14:26:45+09:00",
+  "actor": {
+    "actorId": "sha256_b7c8d9e0f1a2",
+    "actorType": "logged_in",
+    "sessionId": "sess_mobile_app_20250315_140000",
+    "deviceId": "device_ios_12345abcdef",
+    "preferredLanguage": "ja"
+  },
+  "context": {
+    "partnerId": "gappy_direct",
+    "integrationId": "gappy_ios_app",
+    "channel": "native_app",
+    "deviceCategory": "mobile",
+    "appVersion": "2.3.1"
+  },
+  "location": {
+    "areaCode": "shinjuku",
+    "latitude": 35.6938,
+    "longitude": 139.7036
+  },
+  "attribution": {
+    "source": "app_home",
+    "medium": "organic",
+    "campaign": "recommended_for_you"
+  },
+  "payload": {
+    "activity": {
+      "activityId": "act_shinjuku_karaoke_premium_01",
+      "partnerActivityId": "partner_karaoke_001",
+      "activitySource": "partner",
+      "gapTimeSlotMinutes": 60
+    },
+    "saveListType": "trip_plan",
+    "gapTimeSlotMinutes": 60,
+    "saveSource": "recommendation"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/booking-cancel.schema.json",
+  "title": "Booking Cancel Event Payload",
+  "description": "Payload for when a booking is cancelled",
+  "type": "object",
+  "required": [
+    "activity",
+    "bookingId",
+    "cancelSource"
+  ],
+  "properties": {
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Reference to the cancelled activity"
+    },
+    "bookingId": {
+      "type": "string",
+      "description": "Booking ID that was cancelled",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "bookingFlowId": {
+      "type": "string",
+      "description": "Original booking flow ID if available",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "cancelReason": {
+      "type": "string",
+      "description": "Reason for cancellation (free text or codified)",
+      "maxLength": 1000
+    },
+    "cancelSource": {
+      "type": "string",
+      "description": "Who or what initiated the cancellation",
+      "enum": [
+        "user",
+        "staff",
+        "system",
+        "no_show",
+        "payment_failed"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/common/attribution.schema.json",
+  "title": "Attribution",
+  "description": "Campaign and marketing attribution information (UTM-style)",
+  "type": "object",
+  "properties": {
+    "source": {
+      "type": "string",
+      "description": "Traffic source (e.g., 'facebook', 'email', 'onsite_qr', 'google')",
+      "maxLength": 255
+    },
+    "medium": {
+      "type": "string",
+      "description": "Marketing medium (e.g., 'cpc', 'social', 'qr', 'flyer', 'email')",
+      "maxLength": 255
+    },
+    "campaign": {
+      "type": "string",
+      "description": "Campaign name or identifier",
+      "maxLength": 255
+    },
+    "content": {
+      "type": "string",
+      "description": "Content or creative identifier for A/B testing",
+      "maxLength": 255
+    },
+    "term": {
+      "type": "string",
+      "description": "Search keyword or targeting term",
+      "maxLength": 255
+    },
+    "referrerUrl": {
+      "type": "string",
+      "description": "HTTP referrer URL",
+      "format": "uri",
+      "maxLength": 2048
+    },
+    "utmParams": {
+      "type": "object",
+      "description": "Additional UTM or custom tracking parameters",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

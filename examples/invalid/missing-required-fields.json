@@ -1,0 +1,21 @@
+{
+  "eventId": "bb0e8400-e29b-41d4-a716-446655440006",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T14:23:45+09:00",
+  "actor": {
+    "actorId": "sha256_a1b2c3d4e5f6",
+    "actorType": "anonymous",
+    "preferredLanguage": "en"
+  },
+  "context": {
+    "partnerId": "hotel_shibuya_001",
+    "integrationId": "hotel_lobby_qr_campaign_v1",
+    "channel": "printed_qr",
+    "deviceCategory": "mobile"
+  },
+  "payload": {
+    "touchpointId": "qr_shibuya_hotel_lobby_stand_01",
+    "scanSurface": "lobby_stand",
+    "scanResult": "landing_page"
+  }
+}

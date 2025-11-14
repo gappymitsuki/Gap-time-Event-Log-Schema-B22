@@ -1,0 +1,33 @@
+{
+  "eventId": "aa0e8400-e29b-41d4-a716-446655440005",
+  "eventType": "session_start",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T10:15:30+09:00",
+  "actor": {
+    "actorId": "kiosk_narita_terminal1_device_03",
+    "actorType": "kiosk",
+    "sessionId": "sess_kiosk_narita_20250315_101530",
+    "preferredLanguage": "en"
+  },
+  "context": {
+    "partnerId": "airport_narita",
+    "integrationId": "narita_terminal1_kiosk_03",
+    "channel": "kiosk",
+    "deviceCategory": "kiosk",
+    "widgetType": "info_center_tablet"
+  },
+  "location": {
+    "areaCode": "narita_airport",
+    "venueId": "venue_narita_terminal1",
+    "venueName": "Narita International Airport Terminal 1",
+    "latitude": 35.7655,
+    "longitude": 140.3860,
+    "floor": "1F"
+  },
+  "payload": {
+    "sessionId": "sess_kiosk_narita_20250315_101530",
+    "entryPoint": "widget",
+    "initialAreaCode": "narita_airport",
+    "landingUrl": "gappy://kiosk/home"
+  }
+}

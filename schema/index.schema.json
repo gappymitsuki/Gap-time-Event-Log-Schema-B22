@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/index.schema.json",
+  "title": "GapTime Event Schema (with payload validation)",
+  "description": "Root schema that validates the complete event structure with event-type-specific payload validation",
+  "allOf": [
+    {
+      "$ref": "event-envelope.schema.json"
+    }
+  ],
+  "if": {
+    "properties": {
+      "eventType": {
+        "const": "qr_scan"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "payload": {
+        "$ref": "event-types/qr-scan.schema.json"
+      }
+    }
+  },
+  "else": {
+    "if": {
+      "properties": {
+        "eventType": {
+          "const": "activity_view"
+        }
+      }
+    },
+    "then": {
+      "properties": {
+        "payload": {
+          "$ref": "event-types/activity-view.schema.json"
+        }
+      }
+    },
+    "else": {
+      "if": {
+        "properties": {
+          "eventType": {
+            "const": "activity_save"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "$ref": "event-types/activity-save.schema.json"
+          }
+        }
+      },
+      "else": {
+        "if": {
+          "properties": {
+            "eventType": {
+              "const": "booking_start"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "payload": {
+              "$ref": "event-types/booking-start.schema.json"
+            }
+          }
+        },
+        "else": {
+          "if": {
+            "properties": {
+              "eventType": {
+                "const": "booking_complete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "payload": {
+                "$ref": "event-types/booking-complete.schema.json"
+              }
+            }
+          },
+          "else": {
+            "if": {
+              "properties": {
+                "eventType": {
+                  "const": "booking_cancel"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "payload": {
+                  "$ref": "event-types/booking-cancel.schema.json"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "eventType": {
+                    "const": "session_start"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "payload": {
+                    "$ref": "event-types/session-start.schema.json"
+                  }
+                }
+              },
+              "else": {
+                "if": {
+                  "properties": {
+                    "eventType": {
+                      "const": "session_end"
+                    }
+                  }
+                },
+                "then": {
+                  "properties": {
+                    "payload": {
+                      "$ref": "event-types/session-end.schema.json"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

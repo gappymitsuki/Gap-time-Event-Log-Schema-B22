@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/session-start.schema.json",
+  "title": "Session Start Event Payload",
+  "description": "Payload for when a user session begins",
+  "type": "object",
+  "required": [
+    "sessionId",
+    "entryPoint"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "description": "Session identifier (should match actor.sessionId)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "entryPoint": {
+      "type": "string",
+      "description": "How the user entered the session",
+      "enum": [
+        "qr_scan",
+        "direct_url",
+        "widget",
+        "app_home",
+        "search_engine",
+        "social_media",
+        "email_link",
+        "other"
+      ]
+    },
+    "initialAreaCode": {
+      "type": "string",
+      "description": "Area code where the session started",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "landingUrl": {
+      "type": "string",
+      "description": "URL or deep link where the session started",
+      "format": "uri",
+      "maxLength": 2048
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,47 @@
+{
+  "eventId": "880e8400-e29b-41d4-a716-446655440003",
+  "eventType": "booking_start",
+  "eventVersion": "1.0.0",
+  "occurredAt": "2025-03-15T14:28:00+09:00",
+  "actor": {
+    "actorId": "sha256_b7c8d9e0f1a2",
+    "actorType": "logged_in",
+    "sessionId": "sess_web_20250315_142500",
+    "preferredLanguage": "ja"
+  },
+  "context": {
+    "partnerId": "dmo_osaka",
+    "integrationId": "dmo_web_platform_v1",
+    "channel": "web",
+    "deviceCategory": "desktop",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  },
+  "location": {
+    "areaCode": "osaka_namba",
+    "venueId": "venue_osaka_tourist_center",
+    "venueName": "Osaka Tourist Information Center",
+    "latitude": 34.6665,
+    "longitude": 135.5010
+  },
+  "attribution": {
+    "source": "google",
+    "medium": "cpc",
+    "campaign": "osaka_experiences_spring_2025",
+    "term": "osaka activities"
+  },
+  "payload": {
+    "activity": {
+      "activityId": "act_osaka_cooking_class_01",
+      "activitySource": "gappy",
+      "gapTimeSlotMinutes": 120
+    },
+    "bookingFlowId": "booking_flow_20250315_142800_abc123",
+    "preferredStartTime": "2025-03-18T15:00:00+09:00",
+    "partySize": 2,
+    "pricingSnapshot": {
+      "currency": "JPY",
+      "pricePerPerson": 8500,
+      "totalPrice": 17000
+    }
+  }
+}

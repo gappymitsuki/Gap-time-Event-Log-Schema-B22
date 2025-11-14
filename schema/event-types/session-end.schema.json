@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/session-end.schema.json",
+  "title": "Session End Event Payload",
+  "description": "Payload for when a user session ends",
+  "type": "object",
+  "required": [
+    "sessionId",
+    "reason"
+  ],
+  "properties": {
+    "sessionId": {
+      "type": "string",
+      "description": "Session identifier (should match actor.sessionId and session-start)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "reason": {
+      "type": "string",
+      "description": "Reason for session end",
+      "enum": [
+        "timeout",
+        "user_close",
+        "navigate_away",
+        "app_background",
+        "completed_booking",
+        "unknown"
+      ]
+    },
+    "durationSeconds": {
+      "type": "integer",
+      "description": "Total session duration in seconds",
+      "minimum": 0
+    },
+    "pageViewCount": {
+      "type": "integer",
+      "description": "Number of pages/screens viewed during session",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}

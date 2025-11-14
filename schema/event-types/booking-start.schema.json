@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/event-types/booking-start.schema.json",
+  "title": "Booking Start Event Payload",
+  "description": "Payload for when a user begins the booking flow",
+  "type": "object",
+  "required": [
+    "activity",
+    "bookingFlowId"
+  ],
+  "properties": {
+    "activity": {
+      "$ref": "../common/activity-ref.schema.json",
+      "description": "Reference to the activity being booked"
+    },
+    "bookingFlowId": {
+      "type": "string",
+      "description": "Unique identifier for this booking attempt flow (used to connect start → complete/cancel)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "preferredStartTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "User's preferred start time for the activity (ISO 8601 with timezone)"
+    },
+    "partySize": {
+      "type": "integer",
+      "description": "Number of people in the booking party",
+      "minimum": 1,
+      "maximum": 999
+    },
+    "pricingSnapshot": {
+      "type": "object",
+      "description": "Pricing information at the time of booking start",
+      "properties": {
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code (e.g., 'JPY', 'USD')",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "pricePerPerson": {
+          "type": "number",
+          "description": "Price per person",
+          "minimum": 0
+        },
+        "totalPrice": {
+          "type": "number",
+          "description": "Total price for the party",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

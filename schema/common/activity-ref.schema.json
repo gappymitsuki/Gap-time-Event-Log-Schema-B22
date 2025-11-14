@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schema.gappy.example.com/gap-time/common/activity-ref.schema.json",
+  "title": "Activity Reference",
+  "description": "Reference to a specific gap-time activity",
+  "type": "object",
+  "required": [
+    "activityId",
+    "activitySource"
+  ],
+  "properties": {
+    "activityId": {
+      "type": "string",
+      "description": "Gappy's canonical activity identifier",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "partnerActivityId": {
+      "type": "string",
+      "description": "Partner's original activity identifier (if different from Gappy's)",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "activitySource": {
+      "type": "string",
+      "description": "Source system for the activity",
+      "enum": [
+        "gappy",
+        "partner",
+        "mixed"
+      ]
+    },
+    "activityVersion": {
+      "type": "string",
+      "description": "Content version for the activity (e.g., 'content_v2')",
+      "maxLength": 50
+    },
+    "gapTimeSlotMinutes": {
+      "type": "integer",
+      "description": "The time gap (in minutes) the user is trying to fill (e.g., 30, 60, 90, 120)",
+      "minimum": 0,
+      "maximum": 1440
+    }
+  },
+  "additionalProperties": false
+}
